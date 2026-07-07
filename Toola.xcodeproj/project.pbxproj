@@ -1,0 +1,873 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A0000010000000000000001 /* ToolaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000101 /* ToolaApp.swift */; };
+		1A0000010000000000000002 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000102 /* AppModel.swift */; };
+		1A0000010000000000000003 /* ScriptListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000103 /* ScriptListView.swift */; };
+		1A0000010000000000000004 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000104 /* EditorView.swift */; };
+		1A0000010000000000000005 /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000105 /* ConsoleView.swift */; };
+		1A0000010000000000000006 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000106 /* SettingsView.swift */; };
+		1A0000010000000000000007 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000107 /* Models.swift */; };
+		1A0000010000000000000008 /* ScriptStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000108 /* ScriptStore.swift */; };
+		1A0000010000000000000009 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000109 /* PermissionManager.swift */; };
+		1A0000010000000000000010 /* ToolaStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000110 /* ToolaStorage.swift */; };
+		1A0000010000000000000011 /* ScriptRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000111 /* ScriptRuntime.swift */; };
+		1A0000010000000000000012 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000112 /* JavaScriptCore.framework */; };
+		1A0000010000000000000013 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000114 /* LaunchScreen.storyboard */; };
+		1A0000010000000000000014 /* ToolaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000116 /* ToolaUITests.swift */; };
+		1A0000010000000000000015 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000117 /* AppModelTests.swift */; };
+		1A0000010000000000000016 /* CodeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000118 /* CodeEditorView.swift */; };
+		1A0000010000000000000017 /* RunResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000119 /* RunResultView.swift */; };
+		1A0000010000000000000018 /* ScriptPermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011A /* ScriptPermissionsView.swift */; };
+		1A0000010000000000000019 /* ScriptMetadataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011B /* ScriptMetadataView.swift */; };
+		1A0000010000000000000020 /* Runestone in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000010000000000000803 /* Runestone */; };
+		1A0000010000000000000021 /* TreeSitterJavaScriptRunestone in Frameworks */ = {isa = PBXBuildFile; productRef = 1A0000010000000000000804 /* TreeSitterJavaScriptRunestone */; };
+		1A0000010000000000000022 /* FoundationServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011C /* FoundationServices.swift */; };
+		1A0000010000000000000023 /* AppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011D /* AppIntents.swift */; };
+		1A0000010000000000000024 /* WDAClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011E /* WDAClient.swift */; };
+		1A0000010000000000000025 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000011F /* AppIcon.icon */; };
+		1A0000010000000000000026 /* DocumentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000120 /* DocumentationView.swift */; };
+		1A0000010000000000000027 /* ToolaJavaScriptGuide.html in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000121 /* ToolaJavaScriptGuide.html */; };
+		1A0000010000000000000028 /* ScriptWebServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000122 /* ScriptWebServer.swift */; };
+		1A0000010000000000000030 /* GCDWebServer/Core/GCDWebServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000124 /* GCDWebServer/Core/GCDWebServer.m */; };
+		1A0000010000000000000031 /* GCDWebServer/Core/GCDWebServerConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000125 /* GCDWebServer/Core/GCDWebServerConnection.m */; };
+		1A0000010000000000000032 /* GCDWebServer/Core/GCDWebServerFunctions.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000126 /* GCDWebServer/Core/GCDWebServerFunctions.m */; };
+		1A0000010000000000000033 /* GCDWebServer/Core/GCDWebServerRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000127 /* GCDWebServer/Core/GCDWebServerRequest.m */; };
+		1A0000010000000000000034 /* GCDWebServer/Core/GCDWebServerResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000128 /* GCDWebServer/Core/GCDWebServerResponse.m */; };
+		1A0000010000000000000035 /* GCDWebServer/Requests/GCDWebServerDataRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000129 /* GCDWebServer/Requests/GCDWebServerDataRequest.m */; };
+		1A0000010000000000000036 /* GCDWebServer/Requests/GCDWebServerFileRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012A /* GCDWebServer/Requests/GCDWebServerFileRequest.m */; };
+		1A0000010000000000000037 /* GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012B /* GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m */; };
+		1A0000010000000000000038 /* GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012C /* GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m */; };
+		1A0000010000000000000039 /* GCDWebServer/Responses/GCDWebServerDataResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012D /* GCDWebServer/Responses/GCDWebServerDataResponse.m */; };
+		1A000001000000000000003A /* GCDWebServer/Responses/GCDWebServerErrorResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012E /* GCDWebServer/Responses/GCDWebServerErrorResponse.m */; };
+		1A000001000000000000003B /* GCDWebServer/Responses/GCDWebServerFileResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A000001000000000000012F /* GCDWebServer/Responses/GCDWebServerFileResponse.m */; };
+		1A000001000000000000003C /* GCDWebServer/Responses/GCDWebServerStreamedResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000130 /* GCDWebServer/Responses/GCDWebServerStreamedResponse.m */; };
+		1A000001000000000000003D /* GCDWebDAVServer/GCDWebDAVServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000131 /* GCDWebDAVServer/GCDWebDAVServer.m */; };
+		1A000001000000000000003E /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000133 /* CFNetwork.framework */; };
+		1A000001000000000000003F /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000134 /* CoreServices.framework */; };
+		1A0000010000000000000040 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000135 /* libz.tbd */; };
+		1A0000010000000000000041 /* libxml2.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000136 /* libxml2.tbd */; };
+		1A0000010000000000000042 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000010000000000000137 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1A0000010000000000000701 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000010000000000000500 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000010000000000000400;
+			remoteInfo = Toola;
+		};
+		1A0000010000000000000703 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000010000000000000500 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000010000000000000400;
+			remoteInfo = Toola;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1A0000010000000000000100 /* Toola.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Toola.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000010000000000000101 /* ToolaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolaApp.swift; sourceTree = "<group>"; };
+		1A0000010000000000000102 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		1A0000010000000000000103 /* ScriptListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptListView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000104 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000105 /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000106 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000107 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1A0000010000000000000108 /* ScriptStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptStore.swift; sourceTree = "<group>"; };
+		1A0000010000000000000109 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		1A000001000000000000010B /* ToolaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToolaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A000001000000000000010C /* ToolaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToolaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000010000000000000110 /* ToolaStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolaStorage.swift; sourceTree = "<group>"; };
+		1A0000010000000000000111 /* ScriptRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptRuntime.swift; sourceTree = "<group>"; };
+		1A0000010000000000000112 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		1A0000010000000000000113 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1A0000010000000000000114 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		1A0000010000000000000116 /* ToolaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolaUITests.swift; sourceTree = "<group>"; };
+		1A0000010000000000000117 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		1A0000010000000000000118 /* CodeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeEditorView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000119 /* RunResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunResultView.swift; sourceTree = "<group>"; };
+		1A000001000000000000011A /* ScriptPermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptPermissionsView.swift; sourceTree = "<group>"; };
+		1A000001000000000000011B /* ScriptMetadataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptMetadataView.swift; sourceTree = "<group>"; };
+		1A000001000000000000011C /* FoundationServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationServices.swift; sourceTree = "<group>"; };
+		1A000001000000000000011D /* AppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntents.swift; sourceTree = "<group>"; };
+		1A000001000000000000011E /* WDAClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WDAClient.swift; sourceTree = "<group>"; };
+		1A000001000000000000011F /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		1A0000010000000000000120 /* DocumentationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentationView.swift; sourceTree = "<group>"; };
+		1A0000010000000000000121 /* ToolaJavaScriptGuide.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = ToolaJavaScriptGuide.html; sourceTree = "<group>"; };
+		1A0000010000000000000122 /* ScriptWebServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptWebServer.swift; sourceTree = "<group>"; };
+		1A0000010000000000000123 /* Toola-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Toola-Bridging-Header.h"; sourceTree = "<group>"; };
+		1A0000010000000000000124 /* GCDWebServer/Core/GCDWebServer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Core/GCDWebServer.m; sourceTree = "<group>"; };
+		1A0000010000000000000125 /* GCDWebServer/Core/GCDWebServerConnection.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Core/GCDWebServerConnection.m; sourceTree = "<group>"; };
+		1A0000010000000000000126 /* GCDWebServer/Core/GCDWebServerFunctions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Core/GCDWebServerFunctions.m; sourceTree = "<group>"; };
+		1A0000010000000000000127 /* GCDWebServer/Core/GCDWebServerRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Core/GCDWebServerRequest.m; sourceTree = "<group>"; };
+		1A0000010000000000000128 /* GCDWebServer/Core/GCDWebServerResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Core/GCDWebServerResponse.m; sourceTree = "<group>"; };
+		1A0000010000000000000129 /* GCDWebServer/Requests/GCDWebServerDataRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Requests/GCDWebServerDataRequest.m; sourceTree = "<group>"; };
+		1A000001000000000000012A /* GCDWebServer/Requests/GCDWebServerFileRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Requests/GCDWebServerFileRequest.m; sourceTree = "<group>"; };
+		1A000001000000000000012B /* GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m; sourceTree = "<group>"; };
+		1A000001000000000000012C /* GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m; sourceTree = "<group>"; };
+		1A000001000000000000012D /* GCDWebServer/Responses/GCDWebServerDataResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Responses/GCDWebServerDataResponse.m; sourceTree = "<group>"; };
+		1A000001000000000000012E /* GCDWebServer/Responses/GCDWebServerErrorResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Responses/GCDWebServerErrorResponse.m; sourceTree = "<group>"; };
+		1A000001000000000000012F /* GCDWebServer/Responses/GCDWebServerFileResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Responses/GCDWebServerFileResponse.m; sourceTree = "<group>"; };
+		1A0000010000000000000130 /* GCDWebServer/Responses/GCDWebServerStreamedResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer/Responses/GCDWebServerStreamedResponse.m; sourceTree = "<group>"; };
+		1A0000010000000000000131 /* GCDWebDAVServer/GCDWebDAVServer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebDAVServer/GCDWebDAVServer.m; sourceTree = "<group>"; };
+		1A0000010000000000000132 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		1A0000010000000000000133 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		1A0000010000000000000134 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
+		1A0000010000000000000135 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+		1A0000010000000000000136 /* libxml2.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libxml2.tbd; path = usr/lib/libxml2.tbd; sourceTree = SDKROOT; };
+		1A0000010000000000000137 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A0000010000000000000201 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000012 /* JavaScriptCore.framework in Frameworks */,
+				1A0000010000000000000020 /* Runestone in Frameworks */,
+				1A0000010000000000000021 /* TreeSitterJavaScriptRunestone in Frameworks */,
+				1A000001000000000000003E /* CFNetwork.framework in Frameworks */,
+				1A000001000000000000003F /* CoreServices.framework in Frameworks */,
+				1A0000010000000000000040 /* libz.tbd in Frameworks */,
+				1A0000010000000000000041 /* libxml2.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000204 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000207 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A0000010000000000000300 = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000301 /* Toola */,
+				1A0000010000000000000302 /* Sources/ToolaCore */,
+				1A0000010000000000000307 /* ToolaTests */,
+				1A0000010000000000000306 /* ToolaUITests */,
+				1A0000010000000000000309 /* Vendor/GCDWebServer */,
+				1A0000010000000000000303 /* Frameworks */,
+				1A0000010000000000000304 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000301 /* Toola */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000101 /* ToolaApp.swift */,
+				1A0000010000000000000102 /* AppModel.swift */,
+				1A0000010000000000000122 /* ScriptWebServer.swift */,
+				1A000001000000000000011D /* AppIntents.swift */,
+				1A0000010000000000000123 /* Toola-Bridging-Header.h */,
+				1A0000010000000000000113 /* Info.plist */,
+				1A0000010000000000000308 /* Resources */,
+				1A0000010000000000000305 /* Views */,
+			);
+			path = Toola;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000302 /* Sources/ToolaCore */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000107 /* Models.swift */,
+				1A0000010000000000000108 /* ScriptStore.swift */,
+				1A0000010000000000000109 /* PermissionManager.swift */,
+				1A0000010000000000000110 /* ToolaStorage.swift */,
+				1A000001000000000000011C /* FoundationServices.swift */,
+				1A000001000000000000011E /* WDAClient.swift */,
+				1A0000010000000000000111 /* ScriptRuntime.swift */,
+			);
+			path = Sources/ToolaCore;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000303 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000112 /* JavaScriptCore.framework */,
+				1A0000010000000000000133 /* CFNetwork.framework */,
+				1A0000010000000000000134 /* CoreServices.framework */,
+				1A0000010000000000000135 /* libz.tbd */,
+				1A0000010000000000000136 /* libxml2.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000304 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000100 /* Toola.app */,
+				1A000001000000000000010C /* ToolaTests.xctest */,
+				1A000001000000000000010B /* ToolaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000305 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000103 /* ScriptListView.swift */,
+				1A0000010000000000000104 /* EditorView.swift */,
+				1A0000010000000000000118 /* CodeEditorView.swift */,
+				1A0000010000000000000119 /* RunResultView.swift */,
+				1A000001000000000000011A /* ScriptPermissionsView.swift */,
+				1A000001000000000000011B /* ScriptMetadataView.swift */,
+				1A0000010000000000000105 /* ConsoleView.swift */,
+				1A0000010000000000000106 /* SettingsView.swift */,
+				1A0000010000000000000120 /* DocumentationView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000306 /* ToolaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000116 /* ToolaUITests.swift */,
+			);
+			path = ToolaUITests;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000307 /* ToolaTests */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000117 /* AppModelTests.swift */,
+			);
+			path = ToolaTests;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000308 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1A000001000000000000011F /* AppIcon.icon */,
+				1A0000010000000000000114 /* LaunchScreen.storyboard */,
+				1A0000010000000000000121 /* ToolaJavaScriptGuide.html */,
+				1A0000010000000000000137 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		1A0000010000000000000309 /* Vendor/GCDWebServer */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000010000000000000124 /* GCDWebServer/Core/GCDWebServer.m */,
+				1A0000010000000000000125 /* GCDWebServer/Core/GCDWebServerConnection.m */,
+				1A0000010000000000000126 /* GCDWebServer/Core/GCDWebServerFunctions.m */,
+				1A0000010000000000000127 /* GCDWebServer/Core/GCDWebServerRequest.m */,
+				1A0000010000000000000128 /* GCDWebServer/Core/GCDWebServerResponse.m */,
+				1A0000010000000000000129 /* GCDWebServer/Requests/GCDWebServerDataRequest.m */,
+				1A000001000000000000012A /* GCDWebServer/Requests/GCDWebServerFileRequest.m */,
+				1A000001000000000000012B /* GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m */,
+				1A000001000000000000012C /* GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m */,
+				1A000001000000000000012D /* GCDWebServer/Responses/GCDWebServerDataResponse.m */,
+				1A000001000000000000012E /* GCDWebServer/Responses/GCDWebServerErrorResponse.m */,
+				1A000001000000000000012F /* GCDWebServer/Responses/GCDWebServerFileResponse.m */,
+				1A0000010000000000000130 /* GCDWebServer/Responses/GCDWebServerStreamedResponse.m */,
+				1A0000010000000000000131 /* GCDWebDAVServer/GCDWebDAVServer.m */,
+				1A0000010000000000000132 /* LICENSE */,
+			);
+			path = Vendor/GCDWebServer;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A0000010000000000000400 /* Toola */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000010000000000000502 /* Build configuration list for PBXNativeTarget "Toola" */;
+			buildPhases = (
+				1A0000010000000000000202 /* Sources */,
+				1A0000010000000000000201 /* Frameworks */,
+				1A0000010000000000000203 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Toola;
+			packageProductDependencies = (
+				1A0000010000000000000803 /* Runestone */,
+				1A0000010000000000000804 /* TreeSitterJavaScriptRunestone */,
+			);
+			productName = Toola;
+			productReference = 1A0000010000000000000100 /* Toola.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1A0000010000000000000401 /* ToolaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000010000000000000503 /* Build configuration list for PBXNativeTarget "ToolaUITests" */;
+			buildPhases = (
+				1A0000010000000000000206 /* Sources */,
+				1A0000010000000000000204 /* Frameworks */,
+				1A0000010000000000000205 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1A0000010000000000000702 /* PBXTargetDependency */,
+			);
+			name = ToolaUITests;
+			productName = ToolaUITests;
+			productReference = 1A000001000000000000010B /* ToolaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		1A0000010000000000000402 /* ToolaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A0000010000000000000504 /* Build configuration list for PBXNativeTarget "ToolaTests" */;
+			buildPhases = (
+				1A0000010000000000000209 /* Sources */,
+				1A0000010000000000000207 /* Frameworks */,
+				1A0000010000000000000208 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1A0000010000000000000704 /* PBXTargetDependency */,
+			);
+			name = ToolaTests;
+			productName = ToolaTests;
+			productReference = 1A000001000000000000010C /* ToolaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A0000010000000000000500 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					1A0000010000000000000400 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					1A0000010000000000000401 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 1A0000010000000000000400;
+					};
+					1A0000010000000000000402 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 1A0000010000000000000400;
+					};
+				};
+			};
+			buildConfigurationList = 1A0000010000000000000501 /* Build configuration list for PBXProject "Toola" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1A0000010000000000000300;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1A0000010000000000000801 /* XCRemoteSwiftPackageReference "Runestone" */,
+				1A0000010000000000000802 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1A0000010000000000000304 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1A0000010000000000000400 /* Toola */,
+				1A0000010000000000000402 /* ToolaTests */,
+				1A0000010000000000000401 /* ToolaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1A0000010000000000000203 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000025 /* AppIcon.icon in Resources */,
+				1A0000010000000000000013 /* LaunchScreen.storyboard in Resources */,
+				1A0000010000000000000027 /* ToolaJavaScriptGuide.html in Resources */,
+				1A0000010000000000000042 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000205 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000208 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A0000010000000000000202 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000001 /* ToolaApp.swift in Sources */,
+				1A0000010000000000000002 /* AppModel.swift in Sources */,
+				1A0000010000000000000028 /* ScriptWebServer.swift in Sources */,
+				1A0000010000000000000030 /* GCDWebServer/Core/GCDWebServer.m in Sources */,
+				1A0000010000000000000031 /* GCDWebServer/Core/GCDWebServerConnection.m in Sources */,
+				1A0000010000000000000032 /* GCDWebServer/Core/GCDWebServerFunctions.m in Sources */,
+				1A0000010000000000000033 /* GCDWebServer/Core/GCDWebServerRequest.m in Sources */,
+				1A0000010000000000000034 /* GCDWebServer/Core/GCDWebServerResponse.m in Sources */,
+				1A0000010000000000000035 /* GCDWebServer/Requests/GCDWebServerDataRequest.m in Sources */,
+				1A0000010000000000000036 /* GCDWebServer/Requests/GCDWebServerFileRequest.m in Sources */,
+				1A0000010000000000000037 /* GCDWebServer/Requests/GCDWebServerMultiPartFormRequest.m in Sources */,
+				1A0000010000000000000038 /* GCDWebServer/Requests/GCDWebServerURLEncodedFormRequest.m in Sources */,
+				1A0000010000000000000039 /* GCDWebServer/Responses/GCDWebServerDataResponse.m in Sources */,
+				1A000001000000000000003A /* GCDWebServer/Responses/GCDWebServerErrorResponse.m in Sources */,
+				1A000001000000000000003B /* GCDWebServer/Responses/GCDWebServerFileResponse.m in Sources */,
+				1A000001000000000000003C /* GCDWebServer/Responses/GCDWebServerStreamedResponse.m in Sources */,
+				1A000001000000000000003D /* GCDWebDAVServer/GCDWebDAVServer.m in Sources */,
+				1A0000010000000000000023 /* AppIntents.swift in Sources */,
+				1A0000010000000000000003 /* ScriptListView.swift in Sources */,
+				1A0000010000000000000004 /* EditorView.swift in Sources */,
+				1A0000010000000000000016 /* CodeEditorView.swift in Sources */,
+				1A0000010000000000000017 /* RunResultView.swift in Sources */,
+				1A0000010000000000000018 /* ScriptPermissionsView.swift in Sources */,
+				1A0000010000000000000019 /* ScriptMetadataView.swift in Sources */,
+				1A0000010000000000000005 /* ConsoleView.swift in Sources */,
+				1A0000010000000000000006 /* SettingsView.swift in Sources */,
+				1A0000010000000000000026 /* DocumentationView.swift in Sources */,
+				1A0000010000000000000007 /* Models.swift in Sources */,
+				1A0000010000000000000008 /* ScriptStore.swift in Sources */,
+				1A0000010000000000000009 /* PermissionManager.swift in Sources */,
+				1A0000010000000000000010 /* ToolaStorage.swift in Sources */,
+				1A0000010000000000000022 /* FoundationServices.swift in Sources */,
+				1A0000010000000000000024 /* WDAClient.swift in Sources */,
+				1A0000010000000000000011 /* ScriptRuntime.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000206 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000014 /* ToolaUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A0000010000000000000209 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0000010000000000000015 /* AppModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1A0000010000000000000702 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A0000010000000000000400 /* Toola */;
+			targetProxy = 1A0000010000000000000701 /* PBXContainerItemProxy */;
+		};
+		1A0000010000000000000704 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A0000010000000000000400 /* Toola */;
+			targetProxy = 1A0000010000000000000703 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A0000010000000000000601 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1A0000010000000000000602 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1A0000010000000000000603 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SDKROOT)/usr/include/libxml2",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Core",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Requests",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Responses",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebDAVServer",
+				);
+				INFOPLIST_FILE = Toola/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.Toola;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Toola/Toola-Bridging-Header.h";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1A0000010000000000000604 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SDKROOT)/usr/include/libxml2",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Core",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Requests",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Responses",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebDAVServer",
+				);
+				INFOPLIST_FILE = Toola/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.Toola;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "Toola/Toola-Bridging-Header.h";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1A0000010000000000000605 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToolaUITests;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ToolaUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Toola;
+			};
+			name = Debug;
+		};
+		1A0000010000000000000606 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToolaUITests;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ToolaUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Toola;
+			};
+			name = Release;
+		};
+		1A0000010000000000000607 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SDKROOT)/usr/include/libxml2",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Core",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Requests",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Responses",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebDAVServer",
+				);
+				INFOPLIST_KEY_CFBundleDisplayName = ToolaTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ToolaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Toola.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Toola";
+				TEST_TARGET_NAME = Toola;
+			};
+			name = Debug;
+		};
+		1A0000010000000000000608 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97YS86UB59;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SDKROOT)/usr/include/libxml2",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Core",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Requests",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebServer/Responses",
+					"$(PROJECT_DIR)/Vendor/GCDWebServer/GCDWebDAVServer",
+				);
+				INFOPLIST_KEY_CFBundleDisplayName = ToolaTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.ToolaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Toola.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Toola";
+				TEST_TARGET_NAME = Toola;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A0000010000000000000501 /* Build configuration list for PBXProject "Toola" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000010000000000000601 /* Debug */,
+				1A0000010000000000000602 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000010000000000000502 /* Build configuration list for PBXNativeTarget "Toola" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000010000000000000603 /* Debug */,
+				1A0000010000000000000604 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000010000000000000503 /* Build configuration list for PBXNativeTarget "ToolaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000010000000000000605 /* Debug */,
+				1A0000010000000000000606 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A0000010000000000000504 /* Build configuration list for PBXNativeTarget "ToolaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A0000010000000000000607 /* Debug */,
+				1A0000010000000000000608 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1A0000010000000000000801 /* XCRemoteSwiftPackageReference "Runestone" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simonbs/Runestone.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.4.1;
+			};
+		};
+		1A0000010000000000000802 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simonbs/TreeSitterLanguages.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.10;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A0000010000000000000803 /* Runestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A0000010000000000000801 /* XCRemoteSwiftPackageReference "Runestone" */;
+			productName = Runestone;
+		};
+		1A0000010000000000000804 /* TreeSitterJavaScriptRunestone */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1A0000010000000000000802 /* XCRemoteSwiftPackageReference "TreeSitterLanguages" */;
+			productName = TreeSitterJavaScriptRunestone;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1A0000010000000000000500 /* Project object */;
+}

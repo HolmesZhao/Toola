@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Toola JavaScript Guide</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fbfbfd;
+      --panel: #ffffff;
+      --text: #17181c;
+      --muted: #626874;
+      --line: #d9dde5;
+      --accent: #0b6bcb;
+      --code-bg: #f1f4f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --panel: #171a20;
+        --text: #eceff4;
+        --muted: #a7afbd;
+        --line: #303642;
+        --accent: #73b7ff;
+        --code-bg: #202630;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: max(24px, env(safe-area-inset-top)) 20px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 8vw, 44px);
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .language-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px;
+      background: var(--bg);
+    }
+    .language-toggle button {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: var(--muted);
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .language-toggle button[aria-pressed="true"] {
+      color: var(--panel);
+      background: var(--accent);
+    }
+    main {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    nav {
+      position: sticky;
+      top: 12px;
+      align-self: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 14px;
+    }
+    nav a {
+      display: block;
+      padding: 7px 0;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    section {
+      margin: 0 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: 0; }
+    h3 { margin: 18px 0 8px; font-size: 17px; letter-spacing: 0; }
+    p, ul { margin: 8px 0; }
+    li { margin: 4px 0; }
+    a, h2, h3, p, li, code {
+      overflow-wrap: anywhere;
+    }
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      background: var(--code-bg);
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+    pre {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    pre code {
+      display: block;
+      width: max-content;
+      min-width: 100%;
+      background: transparent;
+      padding: 0;
+    }
+    .content {
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .api {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: color-mix(in srgb, var(--panel), var(--code-bg) 35%);
+    }
+    .demo {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 18px;
+    }
+    .reference-list {
+      display: grid;
+      gap: 12px;
+    }
+    .doc-entry {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      min-width: 0;
+    }
+    .doc-entry:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .log {
+      border-left: 3px solid var(--accent);
+    }
+    @media (max-width: 640px) {
+      header {
+        padding: max(18px, env(safe-area-inset-top)) 14px 14px;
+      }
+      header h1 {
+        font-size: 30px;
+      }
+      .header-row {
+        display: block;
+      }
+      .language-toggle {
+        margin-top: 14px;
+        width: 100%;
+      }
+      .language-toggle button {
+        flex: 1 1 0;
+      }
+      main {
+        display: block;
+        padding: 0 12px 34px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        margin: 0 -12px 14px;
+        padding: 10px 12px;
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        -webkit-overflow-scrolling: touch;
+      }
+      nav a {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      section {
+        margin: 0 -12px 14px;
+        padding: 14px 12px;
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+      }
+      h2 { font-size: 20px; }
+      h3 { font-size: 16px; }
+      pre {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .grid { grid-template-columns: 1fr; }
+      .doc-entry { scroll-margin-top: 64px; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>Toola JavaScript Guide</h1>
+        <p>Toola scripts run in JavaScriptCore. Declare permissions in the script details page before using sensitive APIs.</p>
+      </div>
+      <div class="language-toggle" data-language-toggle aria-label="Language">
+        <button type="button" data-lang-button="zh" aria-pressed="true">简体中文</button>
+        <button type="button" data-lang-button="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav aria-label="Guide sections">
+      <a href="#quick-start">Quick Start</a>
+      <a href="#foundation-reference">Foundation Reference</a>
+      <a href="#wda-reference">WDA Reference</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#demos">Demo Walkthrough</a>
+      <a href="#webserver">Web Server</a>
+    </nav>
+
+    <div class="content">
+      <section id="quick-start">
+        <h2>Quick Start</h2>
+        <p>Every script is a JavaScript file named <code>main.js</code>. Use <code>console.log</code> for output, then open the result page after running.</p>
+        <pre><code>console.log("Hello Toola")
+$ui.toast("Done")</code></pre>
+      </section>
+
+      <section id="foundation-reference">
+        <h2>Foundation Reference</h2>
+        <p>These APIs are injected into every script by Toola. APIs marked with a permission need that permission declared on the script details page.</p>
+        <div class="reference-list">
+          <div class="doc-entry"><h3>console.log(...)</h3><p>Writes one line to the Run Result log. Objects are serialized with <code>JSON.stringify</code> when possible.</p><pre><code>console.log("Hello", { from: "Toola" })</code></pre></div>
+
+          <div class="doc-entry"><h3>$ui.alert(message)</h3><p>Shows an alert-style UI message. Requires <code>ui</code> permission.</p><pre><code>$ui.alert("Finished")</code></pre></div>
+          <div class="doc-entry"><h3>$ui.toast(message)</h3><p>Shows a short toast message. Requires <code>ui</code> permission.</p><pre><code>$ui.toast("Saved")</code></pre></div>
+
+          <div class="doc-entry"><h3>$shortcut.input / $input</h3><p>Returns the text passed from App Shortcuts. <code>$input</code> is a direct alias for <code>$shortcut.input</code>.</p><pre><code>var text = $input || ""
+	console.log(text)</code></pre></div>
+          <div class="doc-entry"><h3>$result</h3><p data-i18n-html data-en-html="Sets the value returned to Shortcuts. Use <code>console.log</code> for logs, and assign <code>$result</code> when Shortcuts should receive a specific callback value. Objects are returned as JSON text." data-zh-html="设置返回给快捷指令的值。使用 <code>console.log</code> 写日志；当快捷指令需要接收指定回调值时，给 <code>$result</code> 赋值。对象会以 JSON 文本返回。">Sets the value returned to Shortcuts. Use <code>console.log</code> for logs, and assign <code>$result</code> when Shortcuts should receive a specific callback value. Objects are returned as JSON text.</p><pre><code>console.log("internal log")
+	$result = { ok: true, message: "done" }</code></pre></div>
+          <div class="doc-entry"><h3>$env</h3><p>Environment constants used by <code>$app.env</code>, including <code>app</code>, <code>today</code>, <code>action</code>, <code>safari</code>, <code>notification</code>, <code>keyboard</code>, <code>siri</code>, <code>widget</code>, and <code>all</code>.</p><pre><code>console.log($app.env === $env.app)</code></pre></div>
+
+          <div class="doc-entry"><h3>$device.info</h3><p>Returns basic device information as an object. Requires <code>device</code> permission.</p><pre><code>console.log(JSON.stringify($device.info))</code></pre></div>
+          <div class="doc-entry"><h3>$device.space</h3><p>Returns storage and memory information as an object. Requires <code>device</code> permission.</p><pre><code>console.log(JSON.stringify($device.space))</code></pre></div>
+          <div class="doc-entry"><h3>$device.ssid</h3><p>Current Wi-Fi SSID when available. The fallback value is <code>null</code>.</p><pre><code>console.log($device.ssid)</code></pre></div>
+          <div class="doc-entry"><h3>$device.networkType</h3><p>Numeric network type placeholder for compatibility with JSBox-style scripts.</p><pre><code>console.log($device.networkType)</code></pre></div>
+          <div class="doc-entry"><h3>$device.taptic(level)</h3><p>Compatibility haptic helper. The current runtime accepts the call and returns immediately.</p><pre><code>$device.taptic(0)</code></pre></div>
+          <div class="doc-entry"><h3>$device.wlanAddress</h3><p>Current WLAN address when available. The fallback value is an empty string.</p><pre><code>console.log($device.wlanAddress)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isDarkMode</h3><p>Boolean compatibility flag for dark mode state.</p><pre><code>console.log($device.isDarkMode)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isIphoneX</h3><p>Boolean compatibility flag for iPhone X style devices.</p><pre><code>console.log($device.isIphoneX)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isIphonePlus</h3><p>Boolean compatibility flag for iPhone Plus style devices.</p><pre><code>console.log($device.isIphonePlus)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isIpad</h3><p>Boolean compatibility flag for iPad devices.</p><pre><code>console.log($device.isIpad)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isIpadPro</h3><p>Boolean compatibility flag for iPad Pro devices.</p><pre><code>console.log($device.isIpadPro)</code></pre></div>
+          <div class="doc-entry"><h3>$device.hasTouchID</h3><p>Boolean compatibility flag for Touch ID availability.</p><pre><code>console.log($device.hasTouchID)</code></pre></div>
+          <div class="doc-entry"><h3>$device.hasFaceID</h3><p>Boolean compatibility flag for Face ID availability.</p><pre><code>console.log($device.hasFaceID)</code></pre></div>
+          <div class="doc-entry"><h3>$device.isVoiceOverOn</h3><p>Boolean compatibility flag for VoiceOver state.</p><pre><code>console.log($device.isVoiceOverOn)</code></pre></div>
+
+          <div class="doc-entry"><h3>$app.theme</h3><p>Current app theme setting. Defaults to <code>auto</code>.</p><pre><code>console.log($app.theme)</code></pre></div>
+          <div class="doc-entry"><h3>$app.minSDKVer</h3><p>Compatibility string for the minimum supported Toola API version.</p><pre><code>console.log($app.minSDKVer)</code></pre></div>
+          <div class="doc-entry"><h3>$app.minOSVer</h3><p>Compatibility string for the minimum supported iOS version.</p><pre><code>console.log($app.minOSVer)</code></pre></div>
+          <div class="doc-entry"><h3>$app.tips(message)</h3><p>Shows a message through <code>$ui.alert</code>. Requires <code>ui</code> permission.</p><pre><code>$app.tips("Check complete")</code></pre></div>
+          <div class="doc-entry"><h3>$app.info</h3><p>Toola app metadata from the current runtime with <code>bundleID</code>, <code>version</code>, and <code>build</code>.</p><pre><code>console.log(JSON.stringify($app.info))</code></pre></div>
+          <div class="doc-entry"><h3>$app.idleTimerDisabled</h3><p>Compatibility boolean for idle timer state.</p><pre><code>$app.idleTimerDisabled = true</code></pre></div>
+          <div class="doc-entry"><h3>$app.close(delay)</h3><p>Compatibility close helper. The current runtime accepts the call without closing the app.</p><pre><code>$app.close(0)</code></pre></div>
+          <div class="doc-entry"><h3>$app.isDebugging</h3><p>Boolean flag for debugging state.</p><pre><code>console.log($app.isDebugging)</code></pre></div>
+          <div class="doc-entry"><h3>$app.env</h3><p>Current run environment. The default value is <code>$env.app</code>.</p><pre><code>console.log($app.env)</code></pre></div>
+          <div class="doc-entry"><h3>$app.widgetIndex</h3><p>Widget index compatibility value. Defaults to <code>-1</code>.</p><pre><code>console.log($app.widgetIndex)</code></pre></div>
+          <div class="doc-entry"><h3>$app.rotateDisabled</h3><p>Compatibility boolean for rotation lock state.</p><pre><code>$app.rotateDisabled = true</code></pre></div>
+          <div class="doc-entry"><h3>$app.openURL(url)</h3><p>Opens a URL through iOS after the script has <code>device</code> permission. Returns <code>true</code> when the open request is accepted.</p><pre><code>console.log($app.openURL("toola://demo"))</code></pre></div>
+          <div class="doc-entry"><h3>$app.openBrowser(options)</h3><p>Opens <code>options.url</code> through the same URL bridge as <code>$app.openURL</code>. Returns <code>false</code> when no URL is provided.</p><pre><code>$app.openBrowser({ url: "https://example.com" })</code></pre></div>
+          <div class="doc-entry"><h3>$app.preview(imageBase64)</h3><p>Opens a preview page for a base64 image payload such as <code>$wda.screenshot()</code>. Requires <code>ui</code> permission and returns <code>false</code> when the image data is invalid.</p><pre><code>var image = $wda.screenshot()
+$app.preview(image)</code></pre></div>
+          <div class="doc-entry"><h3>$app.runScript(name)</h3><p>Evaluates another Toola script by script name or id inside the current JavaScript context. Returns <code>false</code> when no matching script exists.</p><pre><code>$app.runScript("Target Script")</code></pre></div>
+          <div class="doc-entry"><h3>$app.listen(handlers)</h3><p>Registers local event handlers for the current script run.</p><pre><code>$app.listen({
+  refresh: function(value) { console.log(value) }
+})</code></pre></div>
+          <div class="doc-entry"><h3>$app.notify(event)</h3><p>Invokes a handler registered with <code>$app.listen</code>. The event object should include <code>name</code> and optional <code>object</code>.</p><pre><code>$app.notify({ name: "refresh", object: "demo" })</code></pre></div>
+
+          <div class="doc-entry"><h3>$system.brightness</h3><p>Compatibility brightness value. Defaults to <code>0</code>.</p><pre><code>console.log($system.brightness)</code></pre></div>
+          <div class="doc-entry"><h3>$system.volume</h3><p>Compatibility volume value. Defaults to <code>0</code>.</p><pre><code>console.log($system.volume)</code></pre></div>
+          <div class="doc-entry"><h3>$system.call(number)</h3><p>Builds a <code>tel:</code> URL through <code>$app.openURL</code>.</p><pre><code>$system.call("1234567890")</code></pre></div>
+          <div class="doc-entry"><h3>$system.sms(number)</h3><p>Builds an <code>sms:</code> URL through <code>$app.openURL</code>.</p><pre><code>$system.sms("1234567890")</code></pre></div>
+          <div class="doc-entry"><h3>$system.mailto(email)</h3><p>Builds a <code>mailto:</code> URL through <code>$app.openURL</code>.</p><pre><code>$system.mailto("hi@example.com")</code></pre></div>
+          <div class="doc-entry"><h3>$system.facetime(number)</h3><p>Builds a <code>facetime:</code> URL through <code>$app.openURL</code>.</p><pre><code>$system.facetime("1234567890")</code></pre></div>
+          <div class="doc-entry"><h3>$system.exportToFiles(options)</h3><p>Exports text or data through the iOS file/share flow. Requires <code>file</code> permission. Calls <code>handler(result)</code> when provided.</p><pre><code>$system.exportToFiles({
+  name: "report.txt",
+  text: "Generated by Toola",
+  handler: function(result) { console.log(result.success) }
+})</code></pre></div>
+
+          <div class="doc-entry"><h3>$clipboard.text</h3><p>Reads or writes the system clipboard text. Requires <code>clipboard</code> permission.</p><pre><code>$clipboard.text = "hello"
+console.log($clipboard.text)</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.image</h3><p>Stores an in-run image placeholder value for compatibility helpers.</p><pre><code>$clipboard.image = "base64-image"</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.items</h3><p>Stores an in-run array of clipboard item objects for compatibility helpers.</p><pre><code>$clipboard.items = [{ type: "public.plain-text", value: "hello" }]</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.links / $clipboard.link</h3><p>Extracts HTTP and HTTPS links from <code>$clipboard.text</code>. <code>link</code> returns the first match or <code>null</code>.</p><pre><code>console.log($clipboard.links)
+console.log($clipboard.link)</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.emails / $clipboard.email</h3><p>Extracts email addresses from <code>$clipboard.text</code>. <code>email</code> returns the first match or <code>null</code>.</p><pre><code>console.log($clipboard.emails)</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.phoneNumbers / $clipboard.phoneNumber</h3><p>Extracts phone-like values from <code>$clipboard.text</code>. <code>phoneNumber</code> returns the first match or <code>null</code>.</p><pre><code>console.log($clipboard.phoneNumbers)</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.dates / $clipboard.date</h3><p>Extracts <code>YYYY-MM-DD</code> dates from <code>$clipboard.text</code>. <code>date</code> returns the first match or <code>null</code>.</p><pre><code>console.log($clipboard.dates)</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.setTextLocalOnly(text)</h3><p>Sets clipboard text through the same bridge as <code>$clipboard.text</code>.</p><pre><code>$clipboard.setTextLocalOnly("local text")</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.set(options)</h3><p>Sets text when <code>options.text</code>, <code>options.value</code>, or a text type is provided; otherwise stores the object in <code>$clipboard.items</code>.</p><pre><code>$clipboard.set({ type: "text", value: "hello" })</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.copy(options)</h3><p>Copies text, image, or item arrays into the clipboard compatibility object.</p><pre><code>$clipboard.copy({ text: "copied" })</code></pre></div>
+          <div class="doc-entry"><h3>$clipboard.clear()</h3><p>Clears clipboard text.</p><pre><code>$clipboard.clear()</code></pre></div>
+
+          <div class="doc-entry"><h3>$storage.get(key)</h3><p>Reads a string value scoped to the current script. Requires <code>storage</code> permission.</p><pre><code>console.log($storage.get("lastRun"))</code></pre></div>
+          <div class="doc-entry"><h3>$storage.set(key, value)</h3><p>Writes a string value scoped to the current script. Requires <code>storage</code> permission.</p><pre><code>$storage.set("lastRun", new Date().toISOString())</code></pre></div>
+          <div class="doc-entry"><h3>$storage.remove(key)</h3><p>Removes a string value scoped to the current script. Requires <code>storage</code> permission.</p><pre><code>$storage.remove("lastRun")</code></pre></div>
+
+          <div class="doc-entry"><h3>$cache.set(key, value)</h3><p>Stores a JSON-compatible value scoped to the current script. Requires <code>storage</code> permission.</p><pre><code>$cache.set("profile", { name: "Toola" })</code></pre></div>
+          <div class="doc-entry"><h3>$cache.setAsync(options)</h3><p>Async-style wrapper for <code>$cache.set</code>. Calls <code>handler(ok)</code> when provided.</p><pre><code>$cache.setAsync({ key: "profile", value: {}, handler: console.log })</code></pre></div>
+          <div class="doc-entry"><h3>$cache.get(key)</h3><p>Reads a JSON-compatible cached value, or <code>null</code> when missing.</p><pre><code>console.log($cache.get("profile"))</code></pre></div>
+          <div class="doc-entry"><h3>$cache.getAsync(options)</h3><p>Async-style wrapper for <code>$cache.get</code>. Calls <code>handler(value)</code> when provided.</p><pre><code>$cache.getAsync({ key: "profile", handler: console.log })</code></pre></div>
+          <div class="doc-entry"><h3>$cache.remove(key)</h3><p>Removes one cached value.</p><pre><code>$cache.remove("profile")</code></pre></div>
+          <div class="doc-entry"><h3>$cache.removeAsync(options)</h3><p>Async-style wrapper for <code>$cache.remove</code>. Calls <code>handler()</code> when provided.</p><pre><code>$cache.removeAsync({ key: "profile", handler: function() {} })</code></pre></div>
+          <div class="doc-entry"><h3>$cache.clear()</h3><p>Clears all cached values for the current script.</p><pre><code>$cache.clear()</code></pre></div>
+          <div class="doc-entry"><h3>$cache.clearAsync(options)</h3><p>Async-style wrapper for <code>$cache.clear</code>. Calls <code>handler()</code> when provided.</p><pre><code>$cache.clearAsync({ handler: function() {} })</code></pre></div>
+
+          <div class="doc-entry"><h3>$keychain.set(key, value, domain)</h3><p>Stores a string value in the keychain. The optional domain isolates related keys. Requires <code>keychain</code> permission.</p><pre><code>$keychain.set("token", "secret", "demo")</code></pre></div>
+          <div class="doc-entry"><h3>$keychain.get(key, domain)</h3><p>Reads a keychain value, or <code>null</code> when missing.</p><pre><code>console.log($keychain.get("token", "demo"))</code></pre></div>
+          <div class="doc-entry"><h3>$keychain.remove(key, domain)</h3><p>Removes one keychain value.</p><pre><code>$keychain.remove("token", "demo")</code></pre></div>
+          <div class="doc-entry"><h3>$keychain.clear(domain)</h3><p>Clears all keys in a domain.</p><pre><code>$keychain.clear("demo")</code></pre></div>
+          <div class="doc-entry"><h3>$keychain.keys(domain)</h3><p>Returns all key names in a domain as an array.</p><pre><code>console.log($keychain.keys("demo"))</code></pre></div>
+
+          <div class="doc-entry"><h3>$thread.background(options)</h3><p>Schedules a handler to run when Toola drains pending tasks at the end of the script. Returns a cancelable task.</p><pre><code>$thread.background({ handler: function() { console.log("background") } })</code></pre></div>
+          <div class="doc-entry"><h3>$thread.main(options)</h3><p>Runs a handler immediately and returns a no-op cancelable task.</p><pre><code>$thread.main(function() { console.log("main") })</code></pre></div>
+          <div class="doc-entry"><h3>$delay(seconds, handler)</h3><p>Schedules a handler during the current script run and returns a task with <code>cancel()</code>.</p><pre><code>var task = $delay(0.1, function() { console.log("later") })
+task.cancel()</code></pre></div>
+          <div class="doc-entry"><h3>$wait(seconds)</h3><p>Returns a resolved promise-compatible value for compatibility with scripts that chain <code>then</code>.</p><pre><code>$wait(0.1).then(function() { console.log("wait") })</code></pre></div>
+          <div class="doc-entry"><h3>$timer.schedule(options)</h3><p>Schedules one handler during the current script run and returns a timer with <code>invalidate()</code>.</p><pre><code>var timer = $timer.schedule({
+  handler: function() {
+    console.log("tick")
+    timer.invalidate()
+  }
+})</code></pre></div>
+
+          <div class="doc-entry"><h3>$http.get(options)</h3><p>Runs a GET request. Pass a URL string or <code>{ url, handler }</code>. Requires <code>network</code> permission.</p><pre><code>var text = $http.get("https://example.com")</code></pre></div>
+          <div class="doc-entry"><h3>$http.post(options)</h3><p>Runs a POST request. Object bodies are JSON encoded. Requires <code>network</code> permission.</p><pre><code>$http.post({
+  url: "https://example.com",
+  body: { tool: "Toola" },
+  handler: function(resp) { console.log(resp.data) }
+})</code></pre></div>
+          <div class="doc-entry"><h3>$http.download(options)</h3><p>Downloads response data and returns it as a string-compatible payload. Requires <code>network</code> permission.</p><pre><code>$http.download({
+  url: "https://example.com/file",
+  handler: function(resp) { console.log(resp.data.length) }
+})</code></pre></div>
+          <div class="doc-entry"><h3>$network.proxy_settings</h3><p>Compatibility object for proxy settings. Defaults to an empty object.</p><pre><code>console.log(JSON.stringify($network.proxy_settings))</code></pre></div>
+        </div>
+      </section>
+
+      <section id="wda-reference">
+        <h2>WDA Reference</h2>
+        <p data-i18n-html data-en-html="All &lt;code&gt;$wda&lt;/code&gt; calls are synchronous. The next JavaScript statement runs only after the HTTP request returns or the sleep interval finishes. Each operation writes start and finish logs in the Run Result page, and finish logs include elapsed milliseconds." data-zh-html="&lt;code&gt;$wda&lt;/code&gt; 所有调用都是同步的。下一条 JavaScript 语句只会在 HTTP 请求返回或 sleep 结束后执行。每个操作都会在运行结果页写入开始和结束日志，finish 日志会包含本次耗时毫秒数。">All <code>$wda</code> calls are synchronous. The next JavaScript statement runs only after the HTTP request returns or the sleep interval finishes. Each operation writes start and finish logs in the Run Result page, and finish logs include elapsed milliseconds.</p>
+        <div class="reference-list">
+          <div class="doc-entry"><h3>$wda.baseURL</h3><p>Base URL of the running WebDriverAgent server. Defaults to <code>http://localhost:8100</code> and is scoped to the current script run.</p><pre><code>$wda.baseURL = "http://192.168.1.8:8100"</code></pre></div>
+          <div class="doc-entry"><h3>$wda.configure(options)</h3><p>Updates WDA settings. Supports <code>baseURL</code> and <code>requestTimeout</code> / <code>requestTimeoutMs</code> in milliseconds. A request timeout limits each HTTP request, which is useful when checking for an element that may not exist.</p><pre><code>$wda.configure({
+  baseURL: "http://localhost:8100",
+  requestTimeout: 3000
+})</code></pre></div>
+          <div class="doc-entry"><h3>$wda.request(method, path, body, options)</h3><p>Sends a raw WDA request. By default, requests are scoped to the active session. Pass <code>{ session: false }</code> for server-level endpoints such as <code>/status</code>. Pass <code>requestTimeout</code> to override the HTTP timeout for this request.</p><pre><code>var status = $wda.request("GET", "/status", null, {
+  session: false,
+  requestTimeout: 2000
+})</code></pre></div>
+          <div class="doc-entry"><h3>$wda.probe(options)</h3><p>Polls server-level <code>/status</code> until WebDriverAgent is ready or the timeout is reached. This does not require an active session, so use it after opening WDA Runner and before <code>$wda.start</code>. Options support <code>timeout</code>, <code>timeoutMs</code>, <code>interval</code>, and <code>intervalMs</code> in milliseconds.</p><pre><code>var probe = $wda.probe({ timeout: 30000, interval: 500 })
+if (!probe.ready) {
+  throw new Error("WDA server not ready")
+}</code></pre></div>
+          <div class="doc-entry"><h3>$wda.start(options)</h3><p>Creates a WDA session and stores <code>sessionId</code> and <code>bundleId</code> on the current <code>$wda</code> object.</p><pre><code>var sessionId = $wda.start({ bundleId: "com.example.Target" })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.stop()</h3><p>Deletes the active WDA session. Returns <code>null</code> if no session exists.</p><pre><code>$wda.stop()</code></pre></div>
+          <div class="doc-entry"><h3>$wda.sleep(milliseconds)</h3><p>Blocks the current script for a fixed time without sending a WDA network request. Use this after app transitions or animations.</p><pre><code>$wda.sleep(500)
+$wda.sleep({ seconds: 1 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.open(options)</h3><p>Activates the target app. If <code>bundleId</code> is omitted, Toola uses the bundle ID passed to <code>start</code>. Pass <code>sleep</code>, <code>sleepMs</code>, <code>sleepMilliseconds</code>, or <code>sleepSeconds</code> to wait after activation before the next command.</p><pre><code>$wda.open()
+$wda.open("com.example.Target")
+$wda.open({ sleep: 1500 })
+$wda.open({ bundleId: "com.example.Target", sleepSeconds: 1 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.activate(bundleId)</h3><p>Alias-style activate helper that logs as <code>$wda.activate</code>.</p><pre><code>$wda.activate("com.example.Target")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.close(bundleId)</h3><p>Terminates the target app. If omitted, Toola uses the started bundle ID.</p><pre><code>$wda.close()</code></pre></div>
+          <div class="doc-entry"><h3>$wda.terminate(bundleId)</h3><p>Terminate helper that logs as <code>$wda.terminate</code>.</p><pre><code>$wda.terminate("com.example.Target")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.launch(options)</h3><p>Launches an app with WDA launch options.</p><pre><code>$wda.launch({ bundleId: "com.example.Target", arguments: ["--demo"] })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.state(bundleId)</h3><p>Returns the WDA app state value for a bundle ID.</p><pre><code>console.log($wda.state("com.example.Target"))</code></pre></div>
+          <div class="doc-entry"><h3>$wda.status()</h3><p>Calls WDA <code>/status</code> without requiring an active session.</p><pre><code>console.log(JSON.stringify($wda.status()))</code></pre></div>
+          <div class="doc-entry"><h3>$wda.source()</h3><p>Returns the current accessibility tree XML. This can be slow on complex screens.</p><pre><code>console.log($wda.source())</code></pre></div>
+          <div class="doc-entry"><h3>$wda.snapshot(options)</h3><p>Returns the current accessibility tree as WDA JSON by calling <code>/source?format=json</code>. Pass <code>excludedAttributes</code> or <code>excluded_attributes</code> to forward WDA's <code>excluded_attributes</code> query parameter for slower fields such as <code>visible</code>, <code>accessible</code>, and <code>focused</code>.</p><pre><code>var snapshot = $wda.snapshot()
+console.log(snapshot.type)
+var fastSnapshot = $wda.snapshot({ excludedAttributes: ["visible", "accessible", "focused"] })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.screenshot(options)</h3><p data-i18n-html data-en-html="Returns the screenshot payload from WDA. Pass <code>{ x, y, width, height }</code> to crop a fixed rectangle after the full WDA screenshot is received. Coordinates use screenshot pixels by default; pass <code>scale</code> when your rectangle is based on WDA point coordinates. Toola will fall back to unscaled coordinates when WDA already returns a point-sized screenshot." data-zh-html="返回 WDA 截图 payload。传入 <code>{ x, y, width, height }</code> 可以在收到完整 WDA 截图后裁剪固定矩形。默认坐标使用截图像素；如果你的区域来自 WDA point 坐标，可以传入 <code>scale</code>。当 WDA 已经返回 point 尺寸截图时，Toola 会自动改用未缩放坐标。">Returns the screenshot payload from WDA. Pass <code>{ x, y, width, height }</code> to crop a fixed rectangle after the full WDA screenshot is received. Coordinates use screenshot pixels by default; pass <code>scale</code> when your rectangle is based on WDA point coordinates. Toola will fall back to unscaled coordinates when WDA already returns a point-sized screenshot.</p><pre><code>var fullImage = $wda.screenshot()
+var cropped = $wda.screenshot({ x: 80, y: 240, width: 220, height: 120 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.tap(options)</h3><p>Taps screen coordinates through WDA.</p><pre><code>$wda.tap({ x: 120, y: 320 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.drag(options)</h3><p>Drags from one screen coordinate to another through WDA <code>/wda/dragfromtoforduration</code>. If <code>duration</code> is omitted, Toola sends <code>0.2</code>.</p><pre><code>$wda.drag({ fromX: 300, fromY: 469, toX: 100, toY: 469, duration: 0.2 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.swipe(options)</h3><p>Alias for <code>$wda.drag(options)</code>. Use this for screen-level swipe gestures.</p><pre><code>$wda.swipe({ fromX: 100, fromY: 500, toX: 100, toY: 100 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.input(value)</h3><p>Types text into the currently focused control through WDA <code>/wda/keys</code>. You can pass a string or <code>{ value, frequency }</code>. <code>frequency</code> is forwarded to WDA when provided.</p><pre><code>$wda.input("hello")
+$wda.input({ value: "hello", frequency: 3 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.find(options, value)</h3><p>Finds one element. Use either object form or shorthand <code>$wda.find("name", "Login")</code>. For find calls, <code>timeout</code> is treated as a per-request HTTP timeout in milliseconds.</p><pre><code>var button = $wda.find({ using: "name", value: "Login" })
+var maybe = $wda.find({ using: "name", value: "Done", timeout: 2000 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.waitUntilExists(options, value, waitOptions)</h3><p>Polls until one matching element exists, then returns an element wrapper. If it times out, returns <code>null</code>. Locator names support the same values as <code>$wda.find</code>: <code>name</code>, <code>id</code>, <code>xpath</code>, <code>class name</code>, <code>predicate string</code>, and <code>class chain</code>. Only <code>name</code>, <code>id</code>, and <code>xpath</code> have dedicated wait helpers. The default timeout is <code>5000</code> ms and default interval is <code>500</code> ms. For wait calls, <code>timeout</code> is the overall wait; use <code>requestTimeout</code> to limit each HTTP lookup.</p><pre><code>var button = $wda.waitUntilExists("name", "Continue", { timeout: 5000, interval: 300 })
+var cell = $wda.waitUntilExists({ using: "predicate string", value: "label == 'OK'", timeout: 3000, requestTimeout: 1000 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.waitUntilExistsName(value, waitOptions)</h3><p>Polls by <code>{ using: "name" }</code> until the element exists.</p><pre><code>var button = $wda.waitUntilExistsName("Continue", { timeout: 5000, interval: 300 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.waitUntilExistsId(value, waitOptions)</h3><p>Polls by <code>{ using: "id" }</code> until the element exists.</p><pre><code>var field = $wda.waitUntilExistsId("username", { timeout: 5000 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.waitUntilExistsXPath(value, waitOptions)</h3><p>Polls by <code>{ using: "xpath" }</code> until the element exists. Prefer faster locator types when possible.</p><pre><code>var button = $wda.waitUntilExistsXPath("//XCUIElementTypeButton[@name='OK']", { timeout: 5000 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findName(value, options)</h3><p>Finds one element with <code>{ using: "name" }</code>. Pass <code>{ timeout }</code> to cap this HTTP request in milliseconds.</p><pre><code>var button = $wda.findName("Continue")
+var success = $wda.findName("极速打卡成功", { timeout: 2000 })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findId(value)</h3><p>Finds one element with <code>{ using: "id" }</code>.</p><pre><code>var field = $wda.findId("username")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findXPath(value)</h3><p>Finds one element with <code>{ using: "xpath" }</code>. Prefer faster locator types when possible.</p><pre><code>var button = $wda.findXPath("//XCUIElementTypeButton[@name='OK']")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findClassName(value)</h3><p>Finds one element with <code>{ using: "class name" }</code>.</p><pre><code>var cell = $wda.findClassName("XCUIElementTypeCell")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findPredicate(value)</h3><p>Finds one element with <code>{ using: "predicate string" }</code>.</p><pre><code>var button = $wda.findPredicate("label == 'OK'")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findClassChain(value)</h3><p>Finds one element with <code>{ using: "class chain" }</code>.</p><pre><code>var button = $wda.findClassChain("**/XCUIElementTypeButton[`label == 'OK'`]")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAll(options, value)</h3><p>Finds all matching elements. Returns an array of WDA element wrappers.</p><pre><code>var cells = $wda.findAll({ using: "class name", value: "XCUIElementTypeCell" })</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllName(value)</h3><p>Finds all elements by name.</p><pre><code>var items = $wda.findAllName("Item")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllId(value)</h3><p>Finds all elements by id.</p><pre><code>var fields = $wda.findAllId("username")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllXPath(value)</h3><p>Finds all elements by XPath.</p><pre><code>var buttons = $wda.findAllXPath("//XCUIElementTypeButton")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllClassName(value)</h3><p>Finds all elements by class name.</p><pre><code>var cells = $wda.findAllClassName("XCUIElementTypeCell")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllPredicate(value)</h3><p>Finds all elements by predicate string.</p><pre><code>var visible = $wda.findAllPredicate("visible == 1")</code></pre></div>
+          <div class="doc-entry"><h3>$wda.findAllClassChain(value)</h3><p>Finds all elements by class chain.</p><pre><code>var buttons = $wda.findAllClassChain("**/XCUIElementTypeButton")</code></pre></div>
+          <div class="doc-entry"><h3>element.id</h3><p>The WDA element identifier returned by <code>find</code> helpers.</p><pre><code>console.log(button.id)</code></pre></div>
+          <div class="doc-entry"><h3>element.click() / element.tap()</h3><p>Clicks or taps an element. <code>tap</code> logs separately as <code>$wda.element.tap</code>.</p><pre><code>button.tap()</code></pre></div>
+          <div class="doc-entry"><h3>element.doubleTap()</h3><p>Double taps an element through WDA <code>/wda/element/:uuid/doubleTap</code>.</p><pre><code>button.doubleTap()</code></pre></div>
+          <div class="doc-entry"><h3>element.touchAndHold(options)</h3><p>Long presses an element. Pass a number of seconds or <code>{ duration }</code>. The default duration is <code>1</code>.</p><pre><code>button.touchAndHold(1.25)</code></pre></div>
+          <div class="doc-entry"><h3>element.clear()</h3><p>Clears editable element text.</p><pre><code>field.clear()</code></pre></div>
+          <div class="doc-entry"><h3>element.type(value)</h3><p>Types a value into an editable element through WDA <code>/element/:uuid/value</code>. You can pass a string or <code>{ value, frequency }</code>.</p><pre><code>field.type("hello")
+field.type({ value: "hello", frequency: 2 })</code></pre></div>
+          <div class="doc-entry"><h3>element.text()</h3><p>Returns element text.</p><pre><code>console.log(button.text())</code></pre></div>
+          <div class="doc-entry"><h3>element.value()</h3><p>Returns the element <code>value</code> attribute. This is the recommended value reader for text fields.</p><pre><code>console.log(field.value())</code></pre></div>
+          <div class="doc-entry"><h3>element.rect()</h3><p>Returns element frame information from WDA, including <code>x</code>, <code>y</code>, <code>width</code>, and <code>height</code>. Toola uses this for element size and area instead of a separate screen-size helper.</p><pre><code>console.log(JSON.stringify(button.rect()))</code></pre></div>
+          <div class="doc-entry"><h3>element.attribute(name)</h3><p>Returns a WDA element attribute.</p><pre><code>console.log(button.attribute("visible"))</code></pre></div>
+          <div class="doc-entry"><h3>element.scroll(options)</h3><p>Scrolls inside an element through WDA <code>/wda/element/:uuid/scroll</code>. Pass a direction string or an object with WDA scroll fields such as <code>direction</code>, <code>name</code>, <code>predicateString</code>, or <code>toVisible</code>.</p><pre><code>list.scroll("down")
+list.scroll({ predicateString: "label == 'Done'", toVisible: true })</code></pre></div>
+          <div class="doc-entry"><h3>element.drag(options)</h3><p>Drags inside an element through WDA <code>/wda/element/:uuid/dragfromtoforduration</code>. Coordinates are relative to that element.</p><pre><code>cell.drag({ fromX: 40, fromY: 50, toX: 10, toY: 50, duration: 0.2 })</code></pre></div>
+          <div class="doc-entry"><h3>element.swipe(options)</h3><p>Convenience gesture helper. A direction string calls <code>element.scroll(direction)</code>; an object calls <code>element.drag(options)</code>.</p><pre><code>list.swipe("up")
+cell.swipe({ fromX: 40, fromY: 50, toX: 10, toY: 50 })</code></pre></div>
+          <div class="doc-entry"><h3>element.raw(method, pathSuffix, body)</h3><p>Sends a raw request under the element path for advanced WDA endpoints.</p><pre><code>button.raw("GET", "rect")</code></pre></div>
+        </div>
+      </section>
+
+      <section id="permissions">
+        <h2>Permissions</h2>
+        <p>Declare permissions on the dedicated Permissions page. Missing permissions do not open inline modals from the editor; Toola shows a toast and keeps the editor focused.</p>
+        <ul>
+          <li><code>ui</code>: alerts and toasts.</li>
+          <li><code>clipboard</code>: read or write clipboard content.</li>
+          <li><code>network</code>: <code>$http</code> calls.</li>
+          <li><code>storage</code>: <code>$storage</code> and <code>$cache</code>.</li>
+          <li><code>file</code>: export to Files.</li>
+          <li><code>device</code>: device information and external URL actions.</li>
+          <li><code>keychain</code>: keychain values.</li>
+          <li><code>wda</code>: control an already-running local WebDriverAgent runner.</li>
+        </ul>
+      </section>
+
+      <section id="shortcuts">
+        <h2>Shortcuts</h2>
+        <p data-i18n-html data-en-html="Toola exposes the selected App Shortcut input through <code>$shortcut.input</code>. <code>$input</code> is an alias for the same value. Assign <code>$result</code> to return a specific value to Shortcuts; otherwise Toola returns the info logs for compatibility with older scripts." data-zh-html="Toola 通过 <code>$shortcut.input</code> 暴露所选快捷指令输入。<code>$input</code> 是同一个值的别名。给 <code>$result</code> 赋值可以向快捷指令返回指定值；如果未设置，Toola 会为了兼容旧脚本返回 info 日志。">Toola exposes the selected App Shortcut input through <code>$shortcut.input</code>. <code>$input</code> is an alias for the same value. Assign <code>$result</code> to return a specific value to Shortcuts; otherwise Toola returns the info logs for compatibility with older scripts.</p>
+        <p data-i18n-html data-en-html="Shortcuts waits for the whole <code>Run Toola Script</code> action to return. Long synchronous scripts can hit the system action timeout even when Toola later finishes the script and writes a run result. For reliable callback values, keep synchronous Shortcut runs under about 20-25 seconds. For WDA or other long flows, export the latest diagnostic result from Toola Settings after the run finishes, or split the workflow into a short start action and a later result-read action." data-zh-html="快捷指令会等待整个 <code>Run Toola Script</code> action 返回。长时间同步脚本即使稍后在 Toola 内执行完成并写入运行结果，也可能先触发系统 action timeout。需要稳定回传值时，同步运行尽量控制在 20-25 秒以内。对于 WDA 或其他长流程，可以在运行结束后从 Toola 设置导出最新诊断结果，或者把流程拆成短的启动 action 和后续读取结果 action。">Shortcuts waits for the whole <code>Run Toola Script</code> action to return. Long synchronous scripts can hit the system action timeout even when Toola later finishes the script and writes a run result. For reliable callback values, keep synchronous Shortcut runs under about 20-25 seconds. For WDA or other long flows, export the latest diagnostic result from Toola Settings after the run finishes, or split the workflow into a short start action and a later result-read action.</p>
+        <pre><code>var text = $shortcut.input || $input || ""
+	console.log("Shortcut input:", text)
+	$clipboard.text = text.toUpperCase()
+	$result = $clipboard.text</code></pre>
+      </section>
+
+      <section id="demos">
+        <h2>Demo Walkthrough</h2>
+        <p>These sections mirror the scripts in the built-in <code>Demo</code> folder. Each demo lists the permissions it needs, the exact script body, and the logs you should expect after running it.</p>
+
+        <div class="demo">
+          <h3>Clean Clipboard</h3>
+          <p class="meta">Permissions: <code>clipboard</code>, <code>ui</code>. Trims clipboard text and shows a toast.</p>
+          <pre><code>const text = $clipboard.text || ""
+$clipboard.text = text.trim()
+console.log("Cleaned clipboard text")
+$ui.toast("Clipboard cleaned")</code></pre>
+          <pre class="log"><code>Cleaned clipboard text</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>API Probe</h3>
+          <p class="meta">Permissions: <code>network</code>. Fetches JSON with the string shorthand form of <code>$http.get</code>.</p>
+          <pre><code>const response = $http.get("https://httpbin.org/json")
+console.log(response)</code></pre>
+          <pre class="log"><code>{
+  "slideshow": { ... }
+}</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Storage Note</h3>
+          <p class="meta">Permissions: <code>storage</code>. Saves and reads a per-script string value.</p>
+          <pre><code>$storage.set("lastRun", new Date().toISOString())
+console.log($storage.get("lastRun"))</code></pre>
+          <pre class="log"><code>2026-07-02T...</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Device Demo</h3>
+          <p class="meta">Permissions: <code>device</code>. Reads safe device information and fallback values for unavailable iOS data.</p>
+          <pre><code>console.log("Info: " + JSON.stringify($device.info))
+console.log("SSID: " + $device.ssid)
+console.log("Network type: " + $device.networkType)
+console.log("Space: " + JSON.stringify($device.space))
+$device.taptic(0)
+console.log("WLAN: " + $device.wlanAddress)
+console.log("Dark mode: " + $device.isDarkMode)
+console.log("iPhone X: " + $device.isIphoneX)
+console.log("iPhone Plus: " + $device.isIphonePlus)
+console.log("iPad: " + $device.isIpad)
+console.log("iPad Pro: " + $device.isIpadPro)
+console.log("Touch ID: " + $device.hasTouchID)
+console.log("Face ID: " + $device.hasFaceID)
+console.log("VoiceOver: " + $device.isVoiceOverOn)</code></pre>
+          <pre class="log"><code>Info: {"model":"...","screen":{...}}
+SSID: null
+Network type: 0
+Space: {"disk":{...},"memory":{...}}
+WLAN:
+Dark mode: false
+iPhone X: false
+iPhone Plus: false
+iPad: false
+iPad Pro: false
+Touch ID: false
+Face ID: false
+VoiceOver: false</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>App Demo</h3>
+          <p class="meta">Permissions: <code>ui</code>. Reads app metadata, tests event callbacks, and shows an alert through <code>$app.tips</code>.</p>
+          <pre><code>console.log("Theme: " + $app.theme)
+console.log("Min SDK: " + $app.minSDKVer)
+console.log("Min OS: " + $app.minOSVer)
+console.log("Info: " + JSON.stringify($app.info))
+console.log("Idle timer: " + $app.idleTimerDisabled)
+console.log("Close API: " + typeof $app.close)
+console.log("Debugging: " + $app.isDebugging)
+console.log("Env: " + $app.env + " / " + $env.app)
+console.log("Widget index: " + $app.widgetIndex)
+console.log("Rotate disabled: " + $app.rotateDisabled)
+console.log("Open URL: " + $app.openURL("toola://demo"))
+console.log("Open browser: " + $app.openBrowser({ url: "https://example.com" }))
+console.log("Preview API: " + typeof $app.preview)
+console.log("Run script: " + $app.runScript("Target Script"))
+$app.listen({
+  refresh: function(value) {
+    console.log("Notified: " + value)
+  }
+})
+$app.notify({ name: "refresh", object: "demo" })
+$app.tips("Hello from Toola")</code></pre>
+          <pre class="log"><code>Theme: auto
+Min SDK: 1.0.0
+Min OS: 16.0
+Info: {"bundleID":"com.local.Toola","version":"1.0.0","build":"1"}
+Idle timer: false
+Close API: function
+Debugging: false
+Env: 0 / 0
+Widget index: -1
+Rotate disabled: false
+Open URL: false
+Open browser: false
+Preview API: function
+Run script: false
+Notified: demo
+Alert: Hello from Toola</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>System Export Demo</h3>
+          <p class="meta">Permissions: <code>file</code>. Exports a text file through the iOS Files/share flow.</p>
+          <pre><code>console.log("Brightness: " + $system.brightness)
+console.log("Volume: " + $system.volume)
+console.log("Call API: " + typeof $system.call)
+console.log("SMS API: " + typeof $system.sms)
+console.log("Mail API: " + typeof $system.mailto)
+console.log("FaceTime API: " + typeof $system.facetime)
+$system.exportToFiles({
+  name: "toola-report.txt",
+  text: "Generated by Toola",
+  handler: function(result) {
+    console.log("Exported: " + result.success)
+  }
+})</code></pre>
+          <pre class="log"><code>Brightness: 0
+Volume: 0
+Call API: function
+SMS API: function
+Mail API: function
+FaceTime API: function
+Exported: true</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Network Demo</h3>
+          <p class="meta">Permissions: <code>network</code>. Uses <code>$network.proxy_settings</code>, GET, POST, and download handlers.</p>
+          <pre><code>console.log("Proxy: " + JSON.stringify($network.proxy_settings))
+console.log($http.get("https://httpbin.org/get"))
+$http.post({
+  url: "https://httpbin.org/post",
+  body: { tool: "Toola" },
+  handler: function(resp) {
+    console.log(resp.data)
+  }
+})
+$http.download({
+  url: "https://httpbin.org/bytes/8",
+  handler: function(resp) {
+    console.log("Downloaded: " + resp.data.length)
+  }
+})</code></pre>
+          <pre class="log"><code>Proxy: {}
+{ "url": "https://httpbin.org/get", ... }
+{ "json": { "tool": "Toola" }, ... }
+        Downloaded: 8</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>WDA Demo</h3>
+          <p class="meta">Permissions: <code>wda</code>. Requires WebDriverAgent Runner to already be running on <code>localhost:8100</code>.</p>
+          <pre><code>console.log("WDA URL: " + $wda.baseURL)
+$wda.configure({ baseURL: "http://localhost:8100" })
+var sessionId = $wda.start({ bundleId: "com.example.Target" })
+console.log("WDA session: " + sessionId)
+$wda.open({ sleep: 500 })
+var snapshot = $wda.snapshot({ excludedAttributes: ["visible", "accessible", "focused"] })
+console.log("Snapshot root: " + snapshot.type)
+$wda.tap({ x: 120, y: 320 })
+var button = $wda.waitUntilExists("name", "Continue", { timeout: 5000, interval: 300 })
+if (button) {
+  console.log("Element: " + button.id)
+  button.tap()
+  $wda.input("hello from Toola")
+}
+$wda.close()
+$wda.stop()</code></pre>
+          <pre class="log"><code>WDA session: ...
+Snapshot root: ...
+Element: ...</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Cache Demo</h3>
+          <p class="meta">Permissions: <code>storage</code>. Stores JSON-compatible values and calls async variants.</p>
+          <pre><code>$cache.set("profile", { name: "Toola", count: 1 })
+console.log(JSON.stringify($cache.get("profile")))
+$cache.setAsync({
+  key: "asyncProfile",
+  value: { ok: true },
+  handler: function(ok) {
+    console.log("setAsync: " + ok)
+  }
+})
+$cache.getAsync({
+  key: "profile",
+  handler: function(value) {
+    console.log("Async: " + JSON.stringify(value))
+  }
+})
+$cache.remove("profile")
+$cache.removeAsync({
+  key: "asyncProfile",
+  handler: function() {
+    console.log("removeAsync")
+  }
+})
+$cache.clear()
+$cache.clearAsync({
+  handler: function() {
+    console.log("clearAsync")
+  }
+})</code></pre>
+          <pre class="log"><code>{"name":"Toola","count":1}
+setAsync: true
+Async: {"name":"Toola","count":1}
+removeAsync
+clearAsync</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Keychain Demo</h3>
+          <p class="meta">Permissions: <code>keychain</code>. Stores a domain-scoped string value.</p>
+          <pre><code>$keychain.set("token", "demo-secret", "demo")
+console.log($keychain.get("token", "demo"))
+console.log(JSON.stringify($keychain.keys("demo")))
+console.log($keychain.remove("token", "demo"))
+console.log($keychain.clear("demo"))</code></pre>
+          <pre class="log"><code>demo-secret
+["token"]
+true
+true</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Thread Demo</h3>
+          <p class="meta">Permissions: none. Schedules callbacks that run during the current script execution.</p>
+          <pre><code>$thread.main(function() {
+  console.log("main")
+})
+$thread.background({
+  delay: 0.01,
+  handler: function() {
+    console.log("background")
+  }
+})
+var task = $delay(0.01, function() {
+  console.log("delay")
+})
+var canceled = $delay(0.01, function() {
+  console.log("not printed")
+})
+canceled.cancel()
+$wait(0.01).then(function() {
+  console.log("wait")
+})
+var timer = $timer.schedule({
+  interval: 0.01,
+  handler: function() {
+    console.log("tick")
+    timer.invalidate()
+  }
+})</code></pre>
+          <pre class="log"><code>main
+background
+delay
+tick</code></pre>
+        </div>
+
+        <div class="demo">
+          <h3>Clipboard Demo</h3>
+          <p class="meta">Permissions: <code>clipboard</code>. Reads derived clipboard helpers and writes text back.</p>
+          <pre><code>$clipboard.text = "Call 123-456-7890 or visit https://example.com and email hi@example.com on 2026-07-02"
+$clipboard.image = "aW1hZ2U="
+$clipboard.items = [{ type: "public.plain-text", value: "item" }]
+console.log(JSON.stringify($clipboard.phoneNumbers))
+console.log($clipboard.phoneNumber)
+console.log(JSON.stringify($clipboard.links))
+console.log($clipboard.link)
+console.log(JSON.stringify($clipboard.emails))
+console.log($clipboard.email)
+console.log(JSON.stringify($clipboard.dates))
+console.log($clipboard.date)
+console.log($clipboard.image)
+console.log($clipboard.items.length)
+$clipboard.setTextLocalOnly("local clipboard text")
+$clipboard.set({ type: "public.plain-text", value: "typed clipboard text" })
+$clipboard.copy({ text: "copied clipboard text", locally: true })
+console.log($clipboard.text)
+$clipboard.clear()
+console.log($clipboard.text === "")</code></pre>
+          <pre class="log"><code>["123-456-7890"]
+123-456-7890
+["https://example.com"]
+https://example.com
+["hi@example.com"]
+hi@example.com
+["2026-07-02"]
+2026-07-02
+aW1hZ2U=
+1
+copied clipboard text
+true</code></pre>
+        </div>
+      </section>
+
+      <section id="webserver">
+        <h2>Web Server</h2>
+        <p>Open <strong>Settings</strong>, find <strong>Web Server</strong>, tap <strong>Start Server</strong>, then copy the shown address such as <code>http://192.168.1.23:49152</code>. Keep Toola running while editing from your computer.</p>
+
+        <h3>VSCode or Antigravity with WebDAV</h3>
+        <p>Use a WebDAV-capable client or extension and connect to the address shown in Toola, for example <code>http://PHONE_IP:PORT/</code>. The script tree is exposed as folders and files:</p>
+        <pre><code>/
+  Work/
+    Parser/
+      main.js
+  Demo/
+    Network Demo/
+      main.js</code></pre>
+        <p>Saving <code>main.js</code> sends <code>PUT /Work/Parser/main.js</code> back to Toola and updates the script. Creating or deleting a <code>main.js</code> file through WebDAV creates or removes the matching Toola script.</p>
+
+        <h3>Quick terminal check</h3>
+        <pre><code>PROPFIND /
+GET /Work/Parser/main.js
+PUT /Work/Parser/main.js</code></pre>
+        <p>Quick terminal check from the computer:</p>
+        <pre><code>curl -X PROPFIND http://PHONE_IP:PORT/
+curl http://PHONE_IP:PORT/Work/Parser/main.js
+curl -X PUT --data-binary @main.js http://PHONE_IP:PORT/Work/Parser/main.js</code></pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    (function() {
+      const zh = {
+        "Toola JavaScript Guide": "Toola JavaScript 指南",
+        "Toola scripts run in JavaScriptCore. Declare permissions in the script details page before using sensitive APIs.": "Toola 脚本运行在 JavaScriptCore 中。使用敏感 API 前，需要先在脚本详情页声明权限。",
+        "Quick Start": "快速开始",
+        "Foundation Reference": "Foundation 参考",
+        "WDA Reference": "WDA 参考",
+        "Permissions": "权限",
+        "Shortcuts": "快捷指令",
+        "Demo Walkthrough": "Demo 讲解",
+        "Web Server": "Web 服务器",
+        "Every script is a JavaScript file named": "每个脚本都是一个名为",
+        ". Use": "的 JavaScript 文件。使用",
+        "for output, then open the result page after running.": "输出日志，运行后可以在结果页查看。",
+        "for a local WebDriverAgent runner. Each call is synchronous and waits for its WDA response before the next statement runs.": "用于控制本地 WebDriverAgent Runner。每次调用都是同步的，会等 WDA 响应返回后才执行下一条语句。",
+        "and async variants. Values are JSON-compatible and scoped per script.": "以及异步变体。值需要兼容 JSON，并且按脚本隔离。",
+        ". Domains isolate shared values.": "。domain 用于隔离共享值。",
+        "These APIs are injected into every script by Toola. APIs marked with a permission need that permission declared on the script details page.": "这些 API 会由 Toola 注入到每个脚本中。标注了权限的 API，需要先在脚本详情页声明对应权限。",
+        "Writes one line to the Run Result log. Objects are serialized with": "向运行结果日志写入一行内容。对象会尽量用",
+        "when possible.": "序列化。",
+        "Shows an alert-style UI message. Requires": "显示 alert 样式的 UI 消息。需要",
+        "Shows a short toast message. Requires": "显示短 toast 消息。需要",
+        "permission.": "权限。",
+        "Returns the text passed from App Shortcuts.": "返回从 App Shortcuts 传入的文本。",
+        "is a direct alias for": "是",
+        "Environment constants used by": "提供给",
+        ", including": "使用的环境常量，包括",
+        ", and": "，以及",
+        "Returns basic device information as an object. Requires": "以对象形式返回基础设备信息。需要",
+        "Returns storage and memory information as an object. Requires": "以对象形式返回存储和内存信息。需要",
+        "Current Wi-Fi SSID when available. The fallback value is": "可用时返回当前 Wi-Fi SSID；兜底值是",
+        "Numeric network type placeholder for compatibility with JSBox-style scripts.": "网络类型数字占位值，用于兼容 JSBox 风格脚本。",
+        "Compatibility haptic helper. The current runtime accepts the call and returns immediately.": "兼容用的触感反馈 helper。当前运行时会接受调用并立即返回。",
+        "Current WLAN address when available. The fallback value is an empty string.": "可用时返回当前 WLAN 地址；兜底值为空字符串。",
+        "Boolean compatibility flag for dark mode state.": "表示深色模式状态的布尔兼容字段。",
+        "Boolean compatibility flag for iPhone X style devices.": "表示 iPhone X 样式设备的布尔兼容字段。",
+        "Boolean compatibility flag for iPhone Plus style devices.": "表示 iPhone Plus 样式设备的布尔兼容字段。",
+        "Boolean compatibility flag for iPad devices.": "表示 iPad 设备的布尔兼容字段。",
+        "Boolean compatibility flag for iPad Pro devices.": "表示 iPad Pro 设备的布尔兼容字段。",
+        "Boolean compatibility flag for Touch ID availability.": "表示 Touch ID 是否可用的布尔兼容字段。",
+        "Boolean compatibility flag for Face ID availability.": "表示 Face ID 是否可用的布尔兼容字段。",
+        "Boolean compatibility flag for VoiceOver state.": "表示 VoiceOver 状态的布尔兼容字段。",
+        "Current app theme setting. Defaults to": "当前 App 主题设置。默认是",
+        "Compatibility string for the minimum supported Toola API version.": "最低支持 Toola API 版本的兼容字符串。",
+        "Compatibility string for the minimum supported iOS version.": "最低支持 iOS 版本的兼容字符串。",
+        "Shows a message through": "通过",
+        "Toola app metadata from the current runtime with": "来自当前运行环境的 Toola App 元数据，包含",
+        "Compatibility boolean for idle timer state.": "表示 idle timer 状态的布尔兼容字段。",
+        "Compatibility close helper. The current runtime accepts the call without closing the app.": "兼容用的关闭 helper。当前运行时会接受调用，但不会真的关闭 App。",
+        "Boolean flag for debugging state.": "表示调试状态的布尔字段。",
+        "Current run environment. The default value is": "当前运行环境。默认值是",
+        "Widget index compatibility value. Defaults to": "Widget 索引兼容值。默认是",
+        "Compatibility boolean for rotation lock state.": "表示旋转锁定状态的布尔兼容字段。",
+        "Opens a URL through iOS after the script has": "脚本拥有",
+        "permission. Returns": "权限后，通过 iOS 打开 URL。打开请求被接受时返回",
+        "when the open request is accepted.": "。",
+        "Opens": "通过与",
+        "through the same URL bridge as": "相同的 URL bridge 打开",
+        "Returns": "未提供 URL 时返回",
+        "when no URL is provided.": "。",
+        "Opens a preview page for a base64 image payload such as": "打开预览页面展示 base64 图片，例如",
+        "when the image data is invalid.": "表示图片数据无效。",
+        "Evaluates another Toola script by script name or id inside the current JavaScript context. Returns": "按脚本名或 id 在当前 JavaScript 上下文内执行另一个 Toola 脚本。找不到匹配脚本时返回",
+        "when no matching script exists.": "。",
+        "Registers local event handlers for the current script run.": "为当前脚本运行注册本地事件处理器。",
+        "Invokes a handler registered with": "调用通过",
+        ". The event object should include": "注册的处理器。事件对象需要包含",
+        "and optional": "，并可选包含",
+        "Compatibility brightness value. Defaults to": "亮度兼容值。默认是",
+        "Compatibility volume value. Defaults to": "音量兼容值。默认是",
+        "Builds a": "构建",
+        "URL through": "URL，并通过",
+        "Exports text or data through the iOS file/share flow. Requires": "通过 iOS 文件/分享流程导出文本或数据。需要",
+        "Calls": "提供时会调用",
+        "when provided.": "。",
+        "Reads or writes the system clipboard text. Requires": "读取或写入系统剪贴板文本。需要",
+        "Stores an in-run image placeholder value for compatibility helpers.": "为兼容 helper 保存一次运行内的图片占位值。",
+        "Stores an in-run array of clipboard item objects for compatibility helpers.": "为兼容 helper 保存一次运行内的剪贴板 item 对象数组。",
+        "Extracts HTTP and HTTPS links from": "从",
+        ".": "。",
+        "returns the first match or": "返回第一个匹配项，找不到时返回",
+        "Extracts email addresses from": "从",
+        "Extracts phone-like values from": "从",
+        "Extracts": "从",
+        "dates from": "提取日期。",
+        "Sets clipboard text through the same bridge as": "通过与",
+        "Sets text when": "当提供",
+        ", or a text type is provided; otherwise stores the object in": "或文本类型时设置文本；否则把对象保存到",
+        "Copies text, image, or item arrays into the clipboard compatibility object.": "把文本、图片或 item 数组写入剪贴板兼容对象。",
+        "Clears clipboard text.": "清空剪贴板文本。",
+        "Reads a string value scoped to the current script. Requires": "读取当前脚本作用域内的字符串值。需要",
+        "Writes a string value scoped to the current script. Requires": "写入当前脚本作用域内的字符串值。需要",
+        "Removes a string value scoped to the current script. Requires": "删除当前脚本作用域内的字符串值。需要",
+        "Stores a JSON-compatible value scoped to the current script. Requires": "保存当前脚本作用域内的 JSON 兼容值。需要",
+        "Async-style wrapper for": "异步风格的",
+        "Calls": "会调用",
+        "Reads a JSON-compatible cached value, or": "读取 JSON 兼容缓存值；不存在时返回",
+        "when missing.": "。",
+        "Removes one cached value.": "删除一个缓存值。",
+        "Clears all cached values for the current script.": "清空当前脚本的所有缓存值。",
+        "Stores a string value in the keychain. The optional domain isolates related keys. Requires": "把字符串值保存到 keychain。可选 domain 用于隔离相关 key。需要",
+        "Reads a keychain value, or": "读取 keychain 值；不存在时返回",
+        "Removes one keychain value.": "删除一个 keychain 值。",
+        "Clears all keys in a domain.": "清空某个 domain 下的所有 key。",
+        "Returns all key names in a domain as an array.": "以数组形式返回某个 domain 下的所有 key 名。",
+        "Schedules a handler to run when Toola drains pending tasks at the end of the script. Returns a cancelable task.": "安排一个 handler，在脚本结束前 Toola 处理待执行任务时运行。返回可取消的 task。",
+        "Runs a handler immediately and returns a no-op cancelable task.": "立即运行 handler，并返回一个 no-op 的可取消 task。",
+        "Schedules a handler during the current script run and returns a task with": "在当前脚本运行期间安排 handler，并返回带",
+        "Returns a resolved promise-compatible value for compatibility with scripts that chain": "返回一个已 resolved 的 Promise 兼容值，用来兼容链式调用",
+        "Schedules one handler during the current script run and returns a timer with": "在当前脚本运行期间安排一个 handler，并返回带",
+        "Runs a GET request. Pass a URL string or": "执行 GET 请求。可以传 URL 字符串或",
+        ". Requires": "。需要",
+        "Runs a POST request. Object bodies are JSON encoded. Requires": "执行 POST 请求。对象 body 会按 JSON 编码。需要",
+        "Downloads response data and returns it as a string-compatible payload. Requires": "下载响应数据，并以字符串兼容 payload 返回。需要",
+        "Compatibility object for proxy settings. Defaults to an empty object.": "代理设置兼容对象。默认是空对象。",
+        "All": "$wda 所有调用都是同步的。",
+        "calls are synchronous. The next JavaScript statement runs only after the HTTP request returns or the sleep interval finishes. Each operation writes start and finish logs in the Run Result page.": "下一条 JavaScript 语句只会在 HTTP 请求返回或 sleep 结束后执行。每个操作都会在运行结果页写入开始和结束日志。",
+        "Base URL of the running WebDriverAgent server. Defaults to": "运行中的 WebDriverAgent 服务器基础 URL。默认是",
+        "and is scoped to the current script run.": "，并且只作用于当前脚本运行。",
+        "Updates WDA settings. Currently supports": "更新 WDA 设置。目前支持",
+        "Updates WDA settings. Supports": "更新 WDA 设置。支持",
+        "and": "和",
+        "in milliseconds. A request timeout limits each HTTP request, which is useful when checking for an element that may not exist.": "，单位是毫秒。request timeout 会限制每一次 HTTP 请求的等待时间，适合用来检查可能不存在的元素。",
+        "Sends a raw WDA request. By default, requests are scoped to the active session. Pass": "发送原始 WDA 请求。默认请求会挂到当前 session 下。传入",
+        "for server-level endpoints such as": "可用于",
+        ". Pass": "。传入",
+        "to override the HTTP timeout for this request.": "可以覆盖本次请求的 HTTP 超时时间。",
+        "Polls server-level": "轮询 server-level",
+        "until WebDriverAgent is ready or the timeout is reached. This does not require an active session, so use it after opening WDA Runner and before": "直到 WebDriverAgent ready 或达到超时时间。这个函数不需要 active session，适合在打开 WDA Runner 后、调用",
+        ". Options support": "之前使用。参数支持",
+        "in milliseconds.": "，单位是毫秒。",
+        "Creates a WDA session and stores": "创建 WDA session，并把",
+        "and": "和",
+        "on the current": "保存到当前",
+        "object.": "对象上。",
+        "Deletes the active WDA session. Returns": "删除当前 WDA session。没有 session 时返回",
+        "if no session exists.": "。",
+        "Blocks the current script for a fixed time without sending a WDA network request. Use this after app transitions or animations.": "阻塞当前脚本一段固定时间，不发送 WDA 网络请求。适合在 App 切换或动画后使用。",
+        "Activates the target app. If": "激活目标 App。如果省略",
+        "is omitted, Toola uses the bundle ID passed to": "，Toola 会使用传给",
+        "Alias-style activate helper that logs as": "activate 的别名式 helper，日志名为",
+        "Terminates the target app. If omitted, Toola uses the started bundle ID.": "终止目标 App。省略时，Toola 会使用 start 时记录的 bundle ID。",
+        "Terminate helper that logs as": "terminate helper，日志名为",
+        "Launches an app with WDA launch options.": "使用 WDA launch options 启动 App。",
+        "Returns the WDA app state value for a bundle ID.": "返回指定 bundle ID 的 WDA App state 值。",
+        "Calls WDA": "调用 WDA",
+        "without requiring an active session.": "，不要求存在当前 session。",
+        "Returns the current accessibility tree XML. This can be slow on complex screens.": "返回当前 accessibility tree XML。复杂页面上这个操作可能比较慢。",
+        "Returns the current accessibility tree as WDA JSON by calling": "通过调用",
+        "Pass": "传入",
+        "to forward WDA's": "可以透传 WDA 的",
+        "query parameter for slower fields such as": "query 参数，用来排除较慢字段，例如",
+        "Returns the screenshot payload from WDA.": "返回 WDA 截图 payload。",
+        "Taps screen coordinates through WDA.": "通过 WDA 点击屏幕坐标。",
+        "Drags from one screen coordinate to another through WDA": "通过 WDA 从一个屏幕坐标拖动到另一个屏幕坐标，调用",
+        "If": "如果",
+        "is omitted, Toola sends": "省略，Toola 会发送",
+        "Alias for": "是",
+        ". Use this for screen-level swipe gestures.": "的别名。用于屏幕级滑动手势。",
+        "Types text into the currently focused control through WDA": "通过 WDA 向当前聚焦控件输入文本，调用",
+        ". You can pass a string or": "。可以传字符串或",
+        "is forwarded to WDA when provided.": "提供时会透传给 WDA。",
+        "Finds one element. Use either object form or shorthand": "查找一个元素。可以使用对象形式，也可以使用简写",
+        "For find calls,": "对于 find 调用，",
+        "is treated as a per-request HTTP timeout in milliseconds.": "会被当成本次 HTTP 请求的超时时间，单位是毫秒。",
+        "Polls until one matching element exists, then returns an element wrapper. If it times out, returns": "轮询直到匹配元素存在，然后返回元素 wrapper。超时则返回",
+        "Locator names support the same values as": "定位类型支持和",
+        "Only": "只有",
+        "have dedicated wait helpers. The default timeout is": "有专门的 wait helper。默认超时时间是",
+        "For wait calls,": "对于 wait 调用，",
+        "is the overall wait; use": "表示整体等待时间；使用",
+        "to limit each HTTP lookup.": "限制每次 HTTP 查找请求。",
+        ". The default timeout is": "。默认超时时间是",
+        "ms and default interval is": "ms，默认轮询间隔是",
+        "ms.": "ms。",
+        "Polls by": "按",
+        "until the element exists.": "轮询直到元素存在。",
+        "Finds one element with": "用",
+        "Pass": "传入",
+        "to cap this HTTP request in milliseconds.": "可以限制这次 HTTP 请求的超时时间，单位是毫秒。",
+        "Prefer faster locator types when possible.": "能不用 XPath 时，优先选择更快的定位方式。",
+        "Finds all matching elements. Returns an array of WDA element wrappers.": "查找所有匹配元素。返回 WDA element wrapper 数组。",
+        "Finds all elements by name.": "按 name 查找所有元素。",
+        "Finds all elements by id.": "按 id 查找所有元素。",
+        "Finds all elements by XPath.": "按 XPath 查找所有元素。",
+        "Finds all elements by class name.": "按 class name 查找所有元素。",
+        "Finds all elements by predicate string.": "按 predicate string 查找所有元素。",
+        "Finds all elements by class chain.": "按 class chain 查找所有元素。",
+        "The WDA element identifier returned by": "由",
+        "helpers.": "helper 返回的 WDA 元素标识。",
+        "Clicks or taps an element.": "点击或轻点元素。",
+        "logs separately as": "会单独以",
+        "Double taps an element through WDA": "通过 WDA 双击元素，调用",
+        "Long presses an element. Pass a number of seconds or": "长按元素。可以传秒数，或传",
+        "The default duration is": "默认时长是",
+        "Clears editable element text.": "清空可编辑元素文本。",
+        "Types a value into an editable element through WDA": "通过 WDA 向可编辑元素输入值，调用",
+        "Returns element text.": "返回元素文本。",
+        "Returns the element": "返回元素",
+        "attribute. This is the recommended value reader for text fields.": "属性。这是读取文本框值的推荐方式。",
+        "Returns element frame information from WDA, including": "返回 WDA 元素 frame 信息，包括",
+        ",": "、",
+        ". Toola uses this for element size and area instead of a separate screen-size helper.": "。Toola 使用它表示元素尺寸和区域，而不是单独封装屏幕尺寸 helper。",
+        "Returns a WDA element attribute.": "返回一个 WDA 元素属性。",
+        "Scrolls inside an element through WDA": "通过 WDA 在元素内部滚动，调用",
+        ". Pass a direction string or an object with WDA scroll fields such as": "。可以传方向字符串，也可以传包含 WDA scroll 字段的对象，例如",
+        "or": "或",
+        "Drags inside an element through WDA": "通过 WDA 在元素内部拖动，调用",
+        ". Coordinates are relative to that element.": "。坐标相对该元素。",
+        "Convenience gesture helper. A direction string calls": "便捷手势 helper。方向字符串会调用",
+        "; an object calls": "；对象参数会调用",
+        "Sends a raw request under the element path for advanced WDA endpoints.": "在元素路径下发送原始请求，用于高级 WDA endpoint。",
+        "Declare permissions on the dedicated Permissions page. Missing permissions do not open inline modals from the editor; Toola shows a toast and keeps the editor focused.": "在专门的权限页面声明权限。缺少权限时，编辑器内不会弹出阻塞弹窗；Toola 会显示 toast，并保持编辑器聚焦。",
+        ": alerts and toasts.": "：alert 和 toast。",
+        ": read or write clipboard content.": "：读取或写入剪贴板内容。",
+        ":": "：",
+        "calls.": "调用。",
+        "and": "和",
+        ": export to Files.": "：导出到 Files。",
+        ": device information and external URL actions.": "：设备信息和外部 URL 操作。",
+        ": keychain values.": "：keychain 值。",
+        ": control an already-running local WebDriverAgent runner.": "：控制已经运行的本地 WebDriverAgent Runner。",
+        "Toola exposes the selected App Shortcut input through": "Toola 通过",
+        "is an alias for the same value.": "暴露所选 App Shortcut 输入。",
+        "These sections mirror the scripts in the built-in": "这些小节对应内置",
+        "folder. Each demo lists the permissions it needs, the exact script body, and the logs you should expect after running it.": "文件夹中的脚本。每个 demo 都列出所需权限、完整脚本内容和预期运行日志。",
+        "Clean Clipboard": "清理剪贴板",
+        "API Probe": "API 探测",
+        "Storage Note": "存储笔记",
+        "Device Demo": "设备 Demo",
+        "App Demo": "App Demo",
+        "System Export Demo": "系统导出 Demo",
+        "Network Demo": "网络 Demo",
+        "WDA Demo": "WDA Demo",
+        "Cache Demo": "缓存 Demo",
+        "Keychain Demo": "Keychain Demo",
+        "Thread Demo": "线程 Demo",
+        "Clipboard Demo": "剪贴板 Demo",
+        "Trims clipboard text and shows a toast.": "修剪剪贴板文本并显示 toast。",
+        "Fetches JSON with the string shorthand form of": "使用",
+        "Saves and reads a per-script string value.": "保存并读取脚本级字符串值。",
+        "Reads safe device information and fallback values for unavailable iOS data.": "读取安全的设备信息，以及不可用 iOS 数据的兜底值。",
+        "Reads app metadata, tests event callbacks, and shows an alert through": "读取 App 元数据，测试事件回调，并通过",
+        "Exports a text file through the iOS Files/share flow.": "通过 iOS Files/分享流程导出文本文件。",
+        "Uses": "使用",
+        ", GET, POST, and download handlers.": "、GET、POST 和下载 handler。",
+        "Requires WebDriverAgent Runner to already be running on": "要求 WebDriverAgent Runner 已经运行在",
+        "Stores JSON-compatible values and calls async variants.": "保存 JSON 兼容值，并调用异步变体。",
+        "Stores a domain-scoped string value.": "保存 domain 作用域内的字符串值。",
+        "none. Schedules callbacks that run during the current script execution.": "无。安排在当前脚本执行期间运行的回调。",
+        "Reads derived clipboard helpers and writes text back.": "读取剪贴板派生 helper，并把文本写回。",
+        "Open": "打开",
+        ", find": "，找到",
+        ", tap": "，点击",
+        ", then copy the shown address such as": "，然后复制显示的地址，例如",
+        ". Keep Toola running while editing from your computer.": "。从电脑编辑时需要保持 Toola 运行。",
+        "VSCode or Antigravity with WebDAV": "通过 WebDAV 连接 VSCode 或 Antigravity",
+        "Use a WebDAV-capable client or extension and connect to the address shown in Toola, for example": "使用支持 WebDAV 的客户端或扩展，连接 Toola 中显示的地址，例如",
+        ". The script tree is exposed as folders and files:": "。脚本树会以文件夹和文件形式暴露：",
+        "Saving": "保存",
+        "sends": "会发送",
+        "back to Toola and updates the script. Creating or deleting a": "回到 Toola 并更新脚本。通过 WebDAV 创建或删除",
+        "file through WebDAV creates or removes the matching Toola script.": "文件，会创建或删除对应的 Toola 脚本。",
+        "Quick terminal check": "快速终端检查",
+        "Quick terminal check from the computer:": "在电脑上用终端快速检查："
+      };
+
+      function inlineMarkdown(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.nodeValue.replace(/\s+/g, " ");
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          return "";
+        }
+        const tagName = node.tagName.toLowerCase();
+        const text = Array.from(node.childNodes).map(inlineMarkdown).join("").trim();
+        if (tagName === "code") {
+          return "`" + node.textContent.trim() + "`";
+        }
+        if (tagName === "strong" || tagName === "b") {
+          return "**" + text + "**";
+        }
+        return text;
+      }
+
+      function blockMarkdown(element) {
+        const tagName = element.tagName.toLowerCase();
+        if (tagName === "h2") {
+          return "## " + element.textContent.trim();
+        }
+        if (tagName === "h3") {
+          return "### " + element.textContent.trim();
+        }
+        if (tagName === "p") {
+          return inlineMarkdown(element).trim();
+        }
+        if (tagName === "pre") {
+          const language = element.classList.contains("log") ? "text" : "js";
+          const code = element.textContent.replace(/\n+$/g, "");
+          return "```" + language + "\n" + code + "\n```";
+        }
+        return "";
+      }
+
+      window.__toolaGuideMarkdown = function() {
+        const lines = [];
+        const title = document.querySelector("header h1");
+        if (title) {
+          lines.push("# " + title.textContent.trim());
+          lines.push("");
+        }
+        const intro = document.querySelector("header p");
+        if (intro) {
+          lines.push(inlineMarkdown(intro).trim());
+          lines.push("");
+        }
+        document.querySelectorAll("main .content > section").forEach(function(section) {
+          section.querySelectorAll("h2, h3, p, pre").forEach(function(element) {
+            const markdown = blockMarkdown(element);
+            if (markdown) {
+              lines.push(markdown);
+              lines.push("");
+            }
+          });
+        });
+        return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+      };
+
+      function updateLanguage(lang) {
+        const useZh = lang === "zh";
+        document.documentElement.lang = useZh ? "zh-CN" : "en";
+        document.body.dataset.lang = lang;
+        document.title = useZh ? "Toola JavaScript 指南" : "Toola JavaScript Guide";
+        document.querySelectorAll("[data-lang-button]").forEach(function(button) {
+          button.setAttribute("aria-pressed", button.dataset.langButton === lang ? "true" : "false");
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function(element) {
+          element.innerHTML = useZh ? element.dataset.zhHtml : element.dataset.enHtml;
+        });
+
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node) {
+            const parent = node.parentElement;
+            if (!parent) { return NodeFilter.FILTER_REJECT; }
+            if (parent.closest("script, style, pre, code")) { return NodeFilter.FILTER_REJECT; }
+            return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+
+        const nodes = [];
+        while (walker.nextNode()) {
+          nodes.push(walker.currentNode);
+        }
+
+        nodes.forEach(function(node) {
+          if (!node.__toolaEnglishText) {
+            node.__toolaEnglishText = node.nodeValue;
+          }
+          if (!useZh) {
+            node.nodeValue = node.__toolaEnglishText;
+            return;
+          }
+          const source = node.__toolaEnglishText;
+          const leading = source.match(/^\s*/)[0];
+          const trailing = source.match(/\s*$/)[0];
+          const key = source.trim();
+          node.nodeValue = leading + (zh[key] || key) + trailing;
+        });
+
+        try {
+          localStorage.setItem("toolaGuideLanguage", lang);
+        } catch (_) {}
+      }
+
+      document.querySelectorAll("[data-lang-button]").forEach(function(button) {
+        button.addEventListener("click", function() {
+          updateLanguage(button.dataset.langButton);
+        });
+      });
+
+      let savedLanguage = "zh";
+      try {
+        savedLanguage = localStorage.getItem("toolaGuideLanguage") || "zh";
+      } catch (_) {}
+      updateLanguage(savedLanguage === "en" ? "en" : "zh");
+    })();
+  </script>
+</body>
+</html>
